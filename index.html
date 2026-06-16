@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ONKI Affirm Calendar</title>
+  <meta name="theme-color" content="#d7b56d" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">ONKI Affirm Calendar</p>
+        <h1>매일 한 문장으로<br/>나를 다시 세우는 달력</h1>
+        <p id="todayText" class="today"></p>
+      </div>
+      <div class="badge"><span id="streak">0</span><small>day streak</small></div>
+    </header>
+
+    <main class="grid">
+      <section class="card quote-card">
+        <h2>오늘의 확언</h2>
+        <p id="dailyAffirmation" class="big"></p>
+        <div class="divider"></div>
+        <h2>세계 명언</h2>
+        <blockquote id="dailyQuote"></blockquote>
+        <p id="dailyAuthor" class="author"></p>
+      </section>
+
+      <section class="card write-card">
+        <h2>나의 오늘 확언</h2>
+        <textarea id="note" placeholder="오늘 나에게 해주고 싶은 말을 적어보세요."></textarea>
+        <div class="actions">
+          <button id="saveBtn">저장하기</button>
+          <button id="completeBtn" class="secondary">오늘 완료</button>
+        </div>
+        <p id="saveStatus" class="status"></p>
+      </section>
+    </main>
+
+    <section class="card calendar-card">
+      <div class="cal-head">
+        <button id="prevMonth" class="icon">‹</button>
+        <h2 id="monthTitle"></h2>
+        <button id="nextMonth" class="icon">›</button>
+      </div>
+      <div class="weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div id="calendar" class="calendar"></div>
+    </section>
+
+    <section class="card report-card">
+      <h2>성취 리포트</h2>
+      <div class="stats">
+        <div><strong id="totalDays">0</strong><span>작성일</span></div>
+        <div><strong id="completedDays">0</strong><span>완료일</span></div>
+        <div><strong id="monthRate">0%</strong><span>이번 달 달성률</span></div>
+      </div>
+    </section>
+
+    <section class="card tools-card">
+      <h2>백업 / 복원</h2>
+      <div class="actions wrap">
+        <button id="jsonExport">JSON 다운로드</button>
+        <button id="csvExport">CSV 다운로드</button>
+        <label class="upload">JSON 업로드<input id="jsonImport" type="file" accept="application/json" /></label>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="entryDialog">
+    <form method="dialog" class="dialog-card">
+      <h3 id="dialogDate"></h3>
+      <p id="dialogAffirmation"></p>
+      <p id="dialogNote"></p>
+      <button>닫기</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
